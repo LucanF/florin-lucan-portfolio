@@ -1,7 +1,7 @@
 import Shell from "./Shell";
 import { features, sites } from "./data";
 
-const LINKEDIN = "https://www.linkedin.com/in/lucan-florin/";
+const LINKEDIN = "https://www.linkedin.com/in/florin-lucan-a76139373/";
 const GITHUB = "https://github.com/LucanF";
 
 export default function Page() {
