@@ -3,6 +3,7 @@ import { features, sites } from "./data";
 
 const LINKEDIN = "https://www.linkedin.com/in/florin-lucan-a76139373/";
 const GITHUB = "https://github.com/LucanF";
+const REPO = "https://github.com/LucanF/florin-lucan-portfolio";
 
 export default function Page() {
   return (
@@ -15,6 +16,7 @@ export default function Page() {
           <a href="#work">Work</a>
           <a href="#sites">Sites</a>
           <a href="#services">For agencies</a>
+          <a href="#testing">Testing</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
@@ -115,6 +117,34 @@ export default function Page() {
               <dd>Your agency&apos;s name on the work. I speak Romanian and English.</dd>
             </div>
           </dl>
+        </section>
+
+        <section id="testing" className="wrap testing" aria-labelledby="testing-h">
+          <div className="testing-copy">
+            <h2 id="testing-h">Tested before it ships</h2>
+            <p>
+              This site has its own Playwright suite, and it runs on every push. It checks navigation, every project link
+              and screenshot, a WCAG 2.1 AA scan with axe, keyboard focus and reduced motion, on desktop and on a phone.
+              A separate job checks that all 26 live projects still respond.
+            </p>
+            <p>The recording is the suite&apos;s own walkthrough, with each check ticking off as it passes.</p>
+            <a className="btn" href={REPO} target="_blank" rel="noreferrer">
+              Read the test suite on GitHub
+            </a>
+          </div>
+          <video
+            className="testing-video"
+            src="/media/playwright-tour.mp4"
+            poster="/media/playwright-tour.jpg"
+            width={1280}
+            height={720}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label="Recorded Playwright run walking through this portfolio"
+          />
         </section>
 
         <section id="contact" className="wrap contact" aria-labelledby="contact-h">

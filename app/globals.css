@@ -101,6 +101,12 @@ h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-un
 .services dt { font-family: var(--font-display); font-weight: 700; font-size: 22px; }
 .services dd { margin: var(--s2) 0 0; color: var(--muted); max-width: 46ch; }
 
+/* Testing */
+.testing { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s7); align-items: center; }
+.testing-copy p { color: var(--muted); margin: var(--s5) 0 0; max-width: 48ch; }
+.testing-copy .btn { margin-top: var(--s6); }
+.testing-video { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-2); aspect-ratio: 16 / 9; }
+
 /* Contact */
 .contact { padding: var(--s8) var(--s7); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(8px); }
 .contact h2 { max-width: 20ch; }
@@ -111,7 +117,7 @@ h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-un
 @media (max-width: 860px) {
   .top nav { display: none; }
   .hero { min-height: auto; padding-block: var(--s8) var(--s9); }
-  .section-head, .feature, .services dl { grid-template-columns: 1fr; }
+  .section-head, .feature, .services dl, .testing { grid-template-columns: 1fr; }
   .section-head { gap: var(--s4); }
   .feature { gap: var(--s4); }
   .feature.flip .shot { order: 0; }
