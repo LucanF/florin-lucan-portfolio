@@ -1,6 +1,6 @@
 # Florin Lucan, portfolio
 
-Next.js static site with four switchable themes (`?tema=grafit|hartie|cerneala|retea`).
+Next.js static site with four switchable themes (`?tema=midnight|petrol|smoke|deepsea`).
 
 ```bash
 npm install

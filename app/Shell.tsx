@@ -8,7 +8,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<ThemeId | null>(null);
 
   useEffect(() => {
-    setTheme((document.documentElement.dataset.theme as ThemeId) || "grafit");
+    setTheme((document.documentElement.dataset.theme as ThemeId) || "midnight");
   }, []);
 
   const choose = (id: ThemeId) => {

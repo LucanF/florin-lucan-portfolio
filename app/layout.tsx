@@ -11,12 +11,11 @@ export const metadata: Metadata = {
     "Front-end developer with a QA background. Next.js and TypeScript sites, booking products and e-commerce, delivered tested and ready for your clients.",
 };
 
-// Sets the saved theme before first paint, so the page never flashes the wrong colours.
-const themeScript = `try{var q=new URLSearchParams(location.search).get('tema');var s=q||localStorage.getItem('tema');if(['grafit','hartie','cerneala','retea'].indexOf(s)>-1)document.documentElement.dataset.theme=s;}catch(e){}`;
+const themeScript = `try{var q=new URLSearchParams(location.search).get('tema');var s=q||localStorage.getItem('tema');if(['midnight','petrol','smoke','deepsea'].indexOf(s)>-1)document.documentElement.dataset.theme=s;}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="grafit" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="midnight" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

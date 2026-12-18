@@ -85,10 +85,10 @@ export const sites: Site[] = [
 ];
 
 export const themes = [
-  { id: "grafit", label: "Graphite" },
-  { id: "hartie", label: "Paper" },
-  { id: "cerneala", label: "Ink" },
-  { id: "retea", label: "Mesh" },
+  { id: "midnight", label: "Midnight", mode: 0, colors: ["#0d1829", "#1c3352", "#5fb8a3"] },
+  { id: "petrol", label: "Petrol", mode: 1, colors: ["#0b1c1d", "#15393a", "#e0a458"] },
+  { id: "smoke", label: "Smoke", mode: 2, colors: ["#131517", "#323940", "#c9d6e3"] },
+  { id: "deepsea", label: "Deep sea", mode: 3, colors: ["#071a2e", "#0f3a5c", "#ff8a6b"] },
 ] as const;
 
 export type ThemeId = (typeof themes)[number]["id"];
