@@ -23,7 +23,7 @@ export default function Page() {
         <section className="hero wrap">
           <h1>I build the sites agencies sell.</h1>
           <p className="lede">
-            Front-end developer in Romania, working in Next.js and TypeScript. Eight years in QA came before the code,
+            Front-end developer in Romania, working in Next.js and TypeScript. Nearly ten years in QA came before the code,
             so what I hand over has already been clicked through on a laptop and a phone.
           </p>
           <div className="actions">
