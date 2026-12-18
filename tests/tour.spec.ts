@@ -59,8 +59,8 @@ test("guided tour of the portfolio (recorded)", async ({ page }) => {
   });
 
   await check(page, "featured projects are listed", async () => {
-    await glide(page, "#work");
-    await expect(page.locator("#work article")).toHaveCount(4);
+    await glide(page, "#portfolio");
+    await expect(page.locator("#portfolio article")).toHaveCount(4);
     await page.evaluate(() => window.scrollBy({ top: 700, behavior: "smooth" }));
     await page.waitForTimeout(1400);
   });
@@ -78,11 +78,10 @@ test("guided tour of the portfolio (recorded)", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "What I take on for agencies" })).toBeInViewport();
   });
 
-  await check(page, "contact links open in a new tab", async () => {
+  await check(page, "contact form is ready", async () => {
     await glide(page, "#contact");
-    const github = page.getByRole("link", { name: "Code on GitHub" });
-    await github.hover();
-    await expect(github).toHaveAttribute("target", "_blank");
+    await page.getByLabel("Name").fill("Jane from an agency");
+    await expect(page.getByRole("button", { name: "Send message" })).toBeEnabled();
   });
 
   await page.waitForTimeout(1500);

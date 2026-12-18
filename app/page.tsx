@@ -1,4 +1,7 @@
 import Shell from "./Shell";
+import ClipVideo from "./ClipVideo";
+import ContactForm from "./ContactForm";
+import SitesGrid from "./SitesGrid";
 import { features, sites } from "./data";
 
 const LINKEDIN = "https://www.linkedin.com/in/florin-lucan-a76139373/";
@@ -8,18 +11,20 @@ const REPO = "https://github.com/LucanF/florin-lucan-portfolio";
 export default function Page() {
   return (
     <Shell>
-      <header className="top wrap">
+      <div className="top-bar">
+        <header className="top wrap">
         <a href="#top" className="mark">
           Florin Lucan
         </a>
         <nav aria-label="Main">
-          <a href="#work">Work</a>
+          <a href="#portfolio">Portfolio</a>
           <a href="#sites">Sites</a>
           <a href="#services">For agencies</a>
           <a href="#testing">Testing</a>
           <a href="#contact">Contact</a>
         </nav>
-      </header>
+        </header>
+      </div>
 
       <main id="top">
         <section className="hero wrap">
@@ -32,21 +37,34 @@ export default function Page() {
             <a className="btn primary" href={LINKEDIN} target="_blank" rel="noreferrer">
               Message me on LinkedIn
             </a>
-            <a className="btn" href="#work">
+            <a className="btn" href="#portfolio">
               See the work
             </a>
           </div>
-          <p className="fact">26 projects on this page, every one of them live.</p>
+          <dl className="stats">
+            <div>
+              <dt>Live projects</dt>
+              <dd>{features.length + sites.length}</dd>
+            </div>
+            <div>
+              <dt>Sites for local businesses</dt>
+              <dd>{sites.length}</dd>
+            </div>
+            <div>
+              <dt>Years in QA</dt>
+              <dd>10</dd>
+            </div>
+          </dl>
         </section>
 
-        <section id="work" className="wrap work" aria-labelledby="work-h">
-          <h2 id="work-h">Products and bigger builds</h2>
+        <section id="portfolio" className="wrap work" aria-labelledby="portfolio-h">
+          <h2 id="portfolio-h">Portfolio: products and bigger builds</h2>
           <div className="features">
             {features.map((f, i) => (
               <article key={f.slug} className={`feature ${i % 2 ? "flip" : ""}`}>
-                <a className="shot" href={f.url} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-                  <img src={`/work/${f.slug}.jpg`} alt="" width={1200} height={750} loading="lazy" />
-                </a>
+                <div className="shot">
+                  <ClipVideo slug={f.slug} label={`Highlights of ${f.name}`} />
+                </div>
                 <div className="copy">
                   <h3>
                     <a href={f.url} target="_blank" rel="noreferrer">
@@ -65,28 +83,14 @@ export default function Page() {
 
         <section id="sites" className="wrap" aria-labelledby="sites-h">
           <div className="section-head">
-            <h2 id="sites-h">Sites for local businesses</h2>
+            <h2 id="sites-h">{sites.length} live sites for local businesses</h2>
             <p>
               Barbers, garages, pet shops, restaurants and a cake shop across Bucharest, Buzău, Târgoviște, Găești and
               Slobozia. Each one is built around the call or WhatsApp message the owner needs, and loads fast on a
-              mid-range phone.
+              mid-range phone. Hover a site to watch it scroll, or open it live.
             </p>
           </div>
-          <ul className="grid">
-            {sites.map((s) => (
-              <li key={s.slug}>
-                <a href={s.url} target="_blank" rel="noreferrer" className="tile">
-                  <span className="thumb">
-                    <img src={`/work/${s.slug}.jpg`} alt="" width={1200} height={750} loading="lazy" />
-                  </span>
-                  <span className="tile-name">{s.name}</span>
-                  <span className="tile-meta">
-                    {s.kind}, {s.city}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SitesGrid />
         </section>
 
         <section id="services" className="wrap services" aria-labelledby="services-h">
@@ -123,8 +127,9 @@ export default function Page() {
           <div className="testing-copy">
             <h2 id="testing-h">Tested before it ships</h2>
             <p>
-              This site has its own Playwright suite, and it runs on every push. It checks navigation, every project link
-              and screenshot, a WCAG 2.1 AA scan with axe, keyboard focus and reduced motion, on desktop and on a phone.
+              This site has its own Playwright suite, and it runs on every push. It checks navigation, every project link and
+              video, the contact form against a mocked mail service, a WCAG 2.1 AA scan with axe, keyboard focus and
+              reduced motion, on desktop and on a phone.
               A separate job checks that all 26 live projects still respond.
             </p>
             <p>The recording is the suite&apos;s own walkthrough, with each check ticking off as it passes.</p>
@@ -148,21 +153,24 @@ export default function Page() {
         </section>
 
         <section id="contact" className="wrap contact" aria-labelledby="contact-h">
-          <h2 id="contact-h">Have a project that needs another pair of hands?</h2>
-          <p>Send me the brief and the deadline, and I&apos;ll tell you what I can deliver and by when.</p>
-          <div className="actions">
-            <a className="btn primary" href={LINKEDIN} target="_blank" rel="noreferrer">
-              Message me on LinkedIn
-            </a>
-            <a className="btn" href={GITHUB} target="_blank" rel="noreferrer">
-              Code on GitHub
-            </a>
+          <div className="contact-intro">
+            <h2 id="contact-h">Have a project that needs another pair of hands?</h2>
+            <p>Send me the brief and the deadline, and I&apos;ll tell you what I can deliver and by when.</p>
           </div>
+          <ContactForm />
         </section>
       </main>
 
       <footer className="wrap foot">
-        <p>Florin Lucan, front-end developer, Romania.</p>
+        <p>Florin Lucan, front-end developer and QA engineer, Romania.</p>
+        <nav aria-label="Elsewhere">
+          <a href={LINKEDIN} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          <a href={GITHUB} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        </nav>
       </footer>
     </Shell>
   );

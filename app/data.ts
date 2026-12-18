@@ -14,7 +14,11 @@ export type Site = {
   url: string;
   city: string;
   kind: string;
+  group: Group;
 };
+
+export const groups = ["Barbers", "Auto", "Food", "Pets", "Other"] as const;
+export type Group = (typeof groups)[number];
 
 export const features: Feature[] = [
   {
@@ -60,26 +64,26 @@ export const features: Feature[] = [
 ];
 
 export const sites: Site[] = [
-  { slug: "vulcanizare-targoviste", name: "Vulcanizare Non-Stop", url: "https://vulcanizare-targoviste.ro", city: "Târgoviște", kind: "Mobile tyre service" },
-  { slug: "sweetevy", name: "SweetEvy", url: "https://sweetevy-seven.vercel.app", city: "Bucharest", kind: "Cake shop" },
-  { slug: "gradina-lui-amza", name: "Grădina lui Amza", url: "https://gradina-lui-amza.vercel.app", city: "Găești", kind: "Handmade paper flowers" },
-  { slug: "heruvim", name: "Heruvim Barber Shop", url: "https://heruvim-barbershop-mvp.vercel.app", city: "Bucharest", kind: "Barber shop" },
-  { slug: "zoomax-sector3", name: "ZooMax", url: "https://zoomax-sector3.vercel.app", city: "Bucharest", kind: "Veterinary pharmacy" },
-  { slug: "zuzavet-site", name: "ZuzaVet", url: "https://zuzavet-site.vercel.app", city: "Bucharest", kind: "Vet pharmacy and pet shop" },
-  { slug: "casa-animalelor-petshop", name: "Casa Animalelor", url: "https://casa-animalelor-petshop.vercel.app", city: "Bucharest", kind: "Pet shop" },
-  { slug: "casa-berarilor-buzau", name: "Casa Berarilor", url: "https://casa-berarilor-buzau.vercel.app", city: "Buzău", kind: "Restaurant and brewpub" },
-  { slug: "moft-gaesti", name: "Moft", url: "https://moft-gaesti.vercel.app", city: "Găești", kind: "Pizzeria and daily menu" },
-  { slug: "pizza-la-colt", name: "Pizzeria La Colț", url: "https://pizza-la-colt.vercel.app", city: "Găești", kind: "Takeaway pizza" },
-  { slug: "alpia-tuning", name: "Alpia Tuning", url: "https://alpia-tuning.vercel.app", city: "Târgoviște", kind: "BMW specialist garage" },
-  { slug: "alex500-targoviste", name: "ALEX500", url: "https://alex500-targoviste.vercel.app", city: "Târgoviște", kind: "Heavy-duty car service" },
-  { slug: "matega-service-auto", name: "Matega", url: "https://matega-service-auto.vercel.app", city: "Târgoviște", kind: "Car service and LPG fitting" },
-  { slug: "tractari-slobozia", name: "Tractări Slobozia", url: "https://tractari-slobozia.vercel.app", city: "Slobozia", kind: "Towing, 24/7" },
-  { slug: "thecartier", name: "The Cartier", url: "https://thecartier.vercel.app", city: "Târgoviște", kind: "Barber shop" },
-  { slug: "ugly-barber", name: "Ugly Barber", url: "https://ugly-barber.vercel.app", city: "Târgoviște", kind: "Barber shop" },
-  { slug: "francos-barber", name: "Franco's Barber", url: "https://francos-barber.vercel.app", city: "Târgoviște", kind: "Barber shop" },
-  { slug: "new-york-style-buzau", name: "New York Style", url: "https://new-york-style-buzau.vercel.app", city: "Buzău", kind: "Men's barber" },
-  { slug: "wall-street-buzau", name: "Wall Street Hair Station", url: "https://wall-street-buzau.vercel.app", city: "Buzău", kind: "Barber shop" },
-  { slug: "vasfrateloalex", name: "Frizeria lui Vasile", url: "https://vasfrateloalex.vercel.app", city: "Buzău", kind: "Barber shop" },
-  { slug: "frizeria-copiilor", name: "Frizeria Copiilor", url: "https://frizeria-copiilor.vercel.app", city: "Buzău", kind: "Kids' hairdresser" },
-  { slug: "wedding", name: "Wedding invitation", url: "https://weeding-vert-ten.vercel.app", city: "Romania", kind: "Invitation and RSVP site" },
+  { slug: "vulcanizare-targoviste", name: "Vulcanizare Non-Stop", url: "https://vulcanizare-targoviste.ro", city: "Târgoviște", kind: "Mobile tyre service", group: "Auto" },
+  { slug: "sweetevy", name: "SweetEvy", url: "https://sweetevy-seven.vercel.app", city: "Bucharest", kind: "Cake shop", group: "Food" },
+  { slug: "gradina-lui-amza", name: "Grădina lui Amza", url: "https://gradina-lui-amza.vercel.app", city: "Găești", kind: "Handmade paper flowers", group: "Other" },
+  { slug: "heruvim", name: "Heruvim Barber Shop", url: "https://heruvim-barbershop-mvp.vercel.app", city: "Bucharest", kind: "Barber shop", group: "Barbers" },
+  { slug: "zoomax-sector3", name: "ZooMax", url: "https://zoomax-sector3.vercel.app", city: "Bucharest", kind: "Veterinary pharmacy", group: "Pets" },
+  { slug: "zuzavet-site", name: "ZuzaVet", url: "https://zuzavet-site.vercel.app", city: "Bucharest", kind: "Vet pharmacy and pet shop", group: "Pets" },
+  { slug: "casa-animalelor-petshop", name: "Casa Animalelor", url: "https://casa-animalelor-petshop.vercel.app", city: "Bucharest", kind: "Pet shop", group: "Pets" },
+  { slug: "casa-berarilor-buzau", name: "Casa Berarilor", url: "https://casa-berarilor-buzau.vercel.app", city: "Buzău", kind: "Restaurant and brewpub", group: "Food" },
+  { slug: "moft-gaesti", name: "Moft", url: "https://moft-gaesti.vercel.app", city: "Găești", kind: "Pizzeria and daily menu", group: "Food" },
+  { slug: "pizza-la-colt", name: "Pizzeria La Colț", url: "https://pizza-la-colt.vercel.app", city: "Găești", kind: "Takeaway pizza", group: "Food" },
+  { slug: "alpia-tuning", name: "Alpia Tuning", url: "https://alpia-tuning.vercel.app", city: "Târgoviște", kind: "BMW specialist garage", group: "Auto" },
+  { slug: "alex500-targoviste", name: "ALEX500", url: "https://alex500-targoviste.vercel.app", city: "Târgoviște", kind: "Heavy-duty car service", group: "Auto" },
+  { slug: "matega-service-auto", name: "Matega", url: "https://matega-service-auto.vercel.app", city: "Târgoviște", kind: "Car service and LPG fitting", group: "Auto" },
+  { slug: "tractari-slobozia", name: "Tractări Slobozia", url: "https://tractari-slobozia.vercel.app", city: "Slobozia", kind: "Towing, 24/7", group: "Auto" },
+  { slug: "thecartier", name: "The Cartier", url: "https://thecartier.vercel.app", city: "Târgoviște", kind: "Barber shop", group: "Barbers" },
+  { slug: "ugly-barber", name: "Ugly Barber", url: "https://ugly-barber.vercel.app", city: "Târgoviște", kind: "Barber shop", group: "Barbers" },
+  { slug: "francos-barber", name: "Franco's Barber", url: "https://francos-barber.vercel.app", city: "Târgoviște", kind: "Barber shop", group: "Barbers" },
+  { slug: "new-york-style-buzau", name: "New York Style", url: "https://new-york-style-buzau.vercel.app", city: "Buzău", kind: "Men's barber", group: "Barbers" },
+  { slug: "wall-street-buzau", name: "Wall Street Hair Station", url: "https://wall-street-buzau.vercel.app", city: "Buzău", kind: "Barber shop", group: "Barbers" },
+  { slug: "vasfrateloalex", name: "Frizeria lui Vasile", url: "https://vasfrateloalex.vercel.app", city: "Buzău", kind: "Barber shop", group: "Barbers" },
+  { slug: "frizeria-copiilor", name: "Frizeria Copiilor", url: "https://frizeria-copiilor.vercel.app", city: "Buzău", kind: "Kids' hairdresser", group: "Barbers" },
+  { slug: "wedding", name: "Wedding invitation", url: "https://weeding-vert-ten.vercel.app", city: "Romania", kind: "Invitation and RSVP site", group: "Other" },
 ];

@@ -14,7 +14,8 @@ The site is covered by a [Playwright](https://playwright.dev) suite that runs on
 | --- | --- |
 | `home.spec.ts` | Title, meta description, a single h1, the main call to action, no console errors or failed requests, the background stays decorative, no sideways scrolling |
 | `navigation.spec.ts` | Header links land on their sections, the header collapses on phones, in-page jumps |
-| `projects.spec.ts` | Every featured project and local business site is listed with a secure link, and every screenshot loads |
+| `projects.spec.ts` | Every featured project and local business site is listed with a secure link and a highlight video, and the industry filters work |
+| `contact.spec.ts` | The contact form blocks empty sends, posts the right fields, and only says "sent" once the mail service accepts it (the service is mocked, so tests never send real email) |
 | `accessibility.spec.ts` | axe scan for WCAG 2.1 AA with no serious or critical issues, keyboard focus on the main action, reduced motion |
 | `tour.spec.ts` | A recorded walkthrough that ticks off each check on screen (the video on the site) |
 
