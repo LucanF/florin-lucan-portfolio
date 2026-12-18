@@ -11,14 +11,9 @@ export const metadata: Metadata = {
     "Front-end developer with a QA background. Next.js and TypeScript sites, booking products and e-commerce, delivered tested and ready for your clients.",
 };
 
-const themeScript = `try{var q=new URLSearchParams(location.search).get('tema');var s=q||localStorage.getItem('tema');if(['midnight','petrol','smoke','deepsea'].indexOf(s)>-1)document.documentElement.dataset.theme=s;}catch(e){}`;
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="midnight" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>{children}</body>
     </html>
   );

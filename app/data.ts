@@ -83,12 +83,3 @@ export const sites: Site[] = [
   { slug: "frizeria-copiilor", name: "Frizeria Copiilor", url: "https://frizeria-copiilor.vercel.app", city: "Buzău", kind: "Kids' hairdresser" },
   { slug: "wedding", name: "Wedding invitation", url: "https://weeding-vert-ten.vercel.app", city: "Romania", kind: "Invitation and RSVP site" },
 ];
-
-export const themes = [
-  { id: "midnight", label: "Midnight", mode: 0, colors: ["#0d1829", "#1c3352", "#5fb8a3"] },
-  { id: "petrol", label: "Petrol", mode: 1, colors: ["#0b1c1d", "#15393a", "#e0a458"] },
-  { id: "smoke", label: "Smoke", mode: 2, colors: ["#131517", "#323940", "#c9d6e3"] },
-  { id: "deepsea", label: "Deep sea", mode: 3, colors: ["#071a2e", "#0f3a5c", "#ff8a6b"] },
-] as const;
-
-export type ThemeId = (typeof themes)[number]["id"];

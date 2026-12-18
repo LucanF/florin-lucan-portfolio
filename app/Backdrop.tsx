@@ -1,12 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { themes, type ThemeId } from "./data";
 
 const VERTEX = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
 
 const FRAGMENT = `precision mediump float;
-uniform vec2 r;uniform float t;uniform vec2 m;uniform float k;uniform int mode;uniform vec3 c0,c1,c2;
+uniform vec2 r;uniform float t;uniform vec2 m;uniform float k;uniform vec3 c0,c1,c2;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.02;a*=.5;}return v;}
@@ -14,26 +13,17 @@ void main(){
   vec2 uv=gl_FragCoord.xy/r;vec2 asp=vec2(r.x/r.y,1.);vec2 p=uv*asp*1.8;
   float d=length(p-m*asp*1.8);float pull=k*exp(-d*d*1.6);
   vec2 q=vec2(fbm(p+t*.025),fbm(p+vec2(5.2,1.3)-t*.02));
-  vec3 col;
-  if(mode==1){
-    float f=fbm(p*1.3+3.*q+pull*.8);float vein=1.-abs(sin((f+q.x)*9.));
-    col=mix(c0,c1,smoothstep(.35,.8,f));col=mix(col,c2,pow(vein,14.)*smoothstep(.45,.75,f)*(.22+pull*.5));
-  }else if(mode==2){
-    float f=fbm(vec2(p.x*.7,p.y*1.6)+2.6*q+vec2(0.,t*.03)+pull);
-    col=mix(c0,c1,smoothstep(.4,.85,f));col=mix(col,c2,smoothstep(.72,.95,f)*(.25+pull*.8));
-  }else if(mode==3){
-    float f=fbm(p+2.*q+pull*.4);float ring=pow(sin(d*9.-t*1.5)*.5+.5,4.)*exp(-d*d*4.);
-    col=mix(c0,c1,smoothstep(.3,.85,f));col=mix(col,c2,smoothstep(.7,.95,f)*.3+ring*k*.18);
-  }else{
-    float f=fbm(p+2.2*q+pull*.9);
-    col=mix(c0,c1,smoothstep(.3,.8,f));col=mix(col,c2,smoothstep(.66,.95,f)*(.45+pull*.6));
-  }
+  float f=fbm(vec2(p.x*.7,p.y*1.6)+2.6*q+vec2(0.,t*.03)+pull);
+  vec3 col=mix(c0,c1,smoothstep(.4,.85,f));
+  col=mix(col,c2,smoothstep(.72,.95,f)*(.25+pull*.8));
   gl_FragColor=vec4(col,1.);
 }`;
 
+const COLORS = ["#131517", "#323940", "#c9d6e3"];
+
 const hexToRgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 
-export default function Backdrop({ theme }: { theme: ThemeId }) {
+export default function Backdrop() {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -61,9 +51,7 @@ export default function Backdrop({ theme }: { theme: ThemeId }) {
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
     const uniform = (name: string) => gl.getUniformLocation(program, name);
-    const config = themes.find((t) => t.id === theme)!;
-    config.colors.forEach((hex, i) => gl.uniform3fv(uniform(`c${i}`), hexToRgb(hex)));
-    gl.uniform1i(uniform("mode"), config.mode);
+    COLORS.forEach((hex, i) => gl.uniform3fv(uniform(`c${i}`), hexToRgb(hex)));
 
     const pointer = { x: 0.5, y: 0.5, active: false };
     const smooth = { x: 0.5, y: 0.5, k: 0 };
@@ -119,7 +107,7 @@ export default function Backdrop({ theme }: { theme: ThemeId }) {
       document.removeEventListener("pointerleave", onLeave);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
-  }, [theme]);
+  }, []);
 
-  return <canvas key={theme} ref={ref} className="backdrop" aria-hidden="true" />;
+  return <canvas ref={ref} className="backdrop" aria-hidden="true" />;
 }
