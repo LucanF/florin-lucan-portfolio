@@ -18,9 +18,10 @@ export default function Page() {
         <header className="top wrap">
         <a href="#top" className="mark">
           <svg className="logo" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="#131517" />
-            <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#323940" strokeWidth="1.5" />
-            <path d="M22 14v36h22" fill="none" stroke="#c9d6e3" strokeWidth="7" strokeLinecap="square" />
+            <circle cx="32" cy="32" r="32" fill="#131517" />
+            <circle cx="32" cy="32" r="29" fill="none" stroke="#c9d6e3" strokeWidth="2" />
+            <path d="M25 17v30h18" fill="none" stroke="#c9d6e3" strokeWidth="6" />
+            <circle cx="43" cy="20" r="3.5" fill="#c9d6e3" />
           </svg>
           Florin Lucan
         </a>
