@@ -34,6 +34,10 @@ test.describe("Home page", () => {
 
 test("home page loads without console errors or failed requests", async ({ page }) => {
   const problems: string[] = [];
+  // Vercel Web Analytics is only served on Vercel, so stub its script on a local server.
+  if (!process.env.BASE_URL) {
+    await page.route("**/_vercel/**", (route) => route.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
+  }
   page.on("console", (msg) => msg.type() === "error" && problems.push(msg.text()));
   page.on("requestfailed", (req) => problems.push(`${req.failure()?.errorText} ${req.url()}`));
   await page.goto("/", { waitUntil: "networkidle" });
@@ -42,8 +46,25 @@ test("home page loads without console errors or failed requests", async ({ page 
 
 test("test automation section shows the recorded run and links to the suite", async ({ page }) => {
   await page.goto("/#testing");
-  const video = page.locator("#testing video");
+  const video = page.locator("#testing video").first();
   await expect(video).toHaveAttribute("src", "/media/playwright-tour.mp4");
   await expect(video).toHaveJSProperty("muted", true);
   await expect(page.getByRole("link", { name: "Read the test suite on GitHub" })).toHaveAttribute("href", /github\.com\/LucanF\//);
+});
+
+test("testing section shows the QA Practice API suite with links to the code and the live lab", async ({ page, request }) => {
+  await page.goto("/#testing");
+  const testing = page.locator("#testing");
+  await expect(testing.getByRole("heading", { name: "API suite: happy path and negative tests" })).toBeVisible();
+  const video = testing.locator("video").nth(1);
+  await expect(video).toHaveAttribute("src", "/media/qa-practice-api-suite.mp4");
+  await expect(video).toHaveJSProperty("muted", true);
+  for (const src of ["/media/qa-practice-api-suite.mp4", "/media/qa-practice-api-suite.jpg"]) {
+    expect((await request.get(src)).status(), src).toBe(200);
+  }
+  await expect(testing.getByRole("link", { name: "Read the API suite on GitHub" })).toHaveAttribute(
+    "href",
+    "https://github.com/LucanF/qa-practice/blob/main/content/api-lab/suite.json",
+  );
+  await expect(testing.getByRole("link", { name: "Run it in the browser" })).toHaveAttribute("href", "https://qa-practice.vercel.app/#/api-lab");
 });

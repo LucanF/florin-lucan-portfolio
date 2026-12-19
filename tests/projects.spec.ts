@@ -36,6 +36,31 @@ test.describe("Projects", () => {
     }
   });
 
+  test("the live-projects counter equals the number of projects in the data", async ({ page }) => {
+    const total = features.length + sites.length;
+    await expect(page.locator("dl.stats div", { hasText: "Live projects" }).locator("dd")).toHaveText(String(total));
+    await expect(page.locator("dl.stats div", { hasText: "Sites for local businesses" }).locator("dd")).toHaveText(String(sites.length));
+    await expect(page.getByRole("heading", { name: `${sites.length} live sites for local businesses` })).toBeVisible();
+    await expect(page.locator("#testing")).toContainText(`all ${total} live projects`);
+  });
+
+  test("every project video and poster is served", async ({ request }) => {
+    for (const p of [...features, ...sites]) {
+      for (const url of [`/media/work/${p.slug}.mp4`, `/work/${p.slug}.jpg`]) {
+        const res = await request.get(url);
+        expect(res.status(), url).toBe(200);
+      }
+    }
+  });
+
+  test("Gmail Guardian links to the live demo, which responds @external", async ({ page, request, isMobile }) => {
+    const gg = features.find((f) => f.slug === "gmail-guardian")!;
+    expect(gg.url).toBe("https://gmail-guardian-one.vercel.app/?demo");
+    await expect(page.locator("#portfolio").getByRole("link", { name: gg.name, exact: true })).toHaveAttribute("href", gg.url);
+    test.skip(isMobile || !process.env.CHECK_EXTERNAL, "Set CHECK_EXTERNAL=1 (desktop run only).");
+    expect((await request.get(gg.url)).status()).toBe(200);
+  });
+
   test("industry filters narrow the grid and can be reset", async ({ page }) => {
     const filters = page.getByRole("group", { name: "Filter sites by industry" });
     const tiles = page.locator("#sites .tile");

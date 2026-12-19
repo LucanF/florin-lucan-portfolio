@@ -19,7 +19,7 @@ The site is covered by a [Playwright](https://playwright.dev) suite that runs on
 | `accessibility.spec.ts` | axe scan for WCAG 2.1 AA with no serious or critical issues, keyboard focus on the main action, reduced motion |
 | `tour.spec.ts` | A recorded walkthrough that ticks off each check on screen (the video on the site) |
 
-A second CI job pings all 26 live projects linked from the portfolio, so a dead demo shows up as a failing check.
+A second CI job pings all 28 live projects linked from the portfolio, so a dead demo shows up as a failing check.
 
 ```bash
 npm install

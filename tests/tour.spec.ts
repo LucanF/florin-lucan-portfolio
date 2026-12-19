@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { features, sites } from "../app/data";
 
 async function hud(page: Page, label: string, state: "run" | "pass") {
   await page.evaluate(
@@ -60,14 +61,14 @@ test("guided tour of the portfolio (recorded)", async ({ page }) => {
 
   await check(page, "featured projects are listed", async () => {
     await glide(page, "#portfolio");
-    await expect(page.locator("#portfolio article")).toHaveCount(4);
+    await expect(page.locator("#portfolio article")).toHaveCount(features.length);
     await page.evaluate(() => window.scrollBy({ top: 700, behavior: "smooth" }));
     await page.waitForTimeout(1400);
   });
 
-  await check(page, "local business grid has 22 sites", async () => {
+  await check(page, `local business grid has ${sites.length} sites`, async () => {
     await glide(page, "#sites");
-    await expect(page.locator("#sites .tile")).toHaveCount(22);
+    await expect(page.locator("#sites .tile")).toHaveCount(sites.length);
     await page.locator("#sites .tile").nth(1).hover();
     await page.evaluate(() => window.scrollBy({ top: 600, behavior: "smooth" }));
     await page.waitForTimeout(1400);

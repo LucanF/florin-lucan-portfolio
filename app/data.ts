@@ -61,6 +61,26 @@ export const features: Feature[] = [
       "Federations, teams and players in one place, with a live match centre, standings and news, and sign-in for members.",
     stack: ["Next.js", "TypeScript", "Auth"],
   },
+  {
+    slug: "gmail-guardian",
+    name: "Gmail Guardian",
+    url: "https://gmail-guardian-one.vercel.app/?demo",
+    kind: "Web tool",
+    summary: "A web app that cleans up a Gmail inbox.",
+    detail:
+      "Sign in with Google, then unsubscribe from newsletters, empty the spam folder and clear old promotions in a few clicks. The live link opens a demo with a sample mailbox, and the code is open on GitHub (LucanF/gmail-guardian).",
+    stack: ["React", "Vite", "Firebase", "Gmail API"],
+  },
+  {
+    slug: "qa-practice",
+    name: "QA Practice",
+    url: "https://qa-practice.vercel.app",
+    kind: "Open-source learning tool",
+    summary: "Free practice for software testers: quizzes, interview prep and an API testing lab.",
+    detail:
+      "174 original questions across 17 topics aligned with the ISTQB syllabi, timed exams, interview flashcards, and a sandbox REST API with a happy path and negative test suite. Works without an account, with optional Google sign-in to sync progress. MIT licensed, and questions are JSON files anyone can add to by pull request.",
+    stack: ["React", "Vite", "Vercel Functions", "Firebase", "Playwright", "Vitest"],
+  },
 ];
 
 export const sites: Site[] = [
