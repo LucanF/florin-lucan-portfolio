@@ -37,7 +37,8 @@ header, main, footer { position: relative; z-index: 1; }
 /* Header */
 .top-bar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
 .top { display: flex; justify-content: space-between; align-items: center; padding-block: var(--s4); gap: var(--s4); }
-.mark { font-family: var(--font-display); font-weight: 700; font-size: 20px; text-decoration: none; }
+.mark { font-family: var(--font-display); font-weight: 700; font-size: 20px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.mark .logo { width: 28px; height: 28px; flex: none; }
 .top nav { display: flex; gap: var(--s5); }
 .top nav a { text-decoration: none; color: var(--muted); font-size: 15px; transition: color 0.2s var(--ease); }
 .top nav a:hover { color: var(--text); }
